@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Local tooling / editor state (contains machine-specific absolute paths)
+.claude/
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs and dependency dirs (unused by this static site; keeps strays out)
+node_modules/
+*.log

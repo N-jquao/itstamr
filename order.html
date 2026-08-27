@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order — Tamr</title>
+<link rel="icon" href="assets/tamr-logo-sm.png">
+<link rel="stylesheet" href="tamr.css">
+<style>
+.page-head{padding:clamp(126px,16vh,180px) 0 clamp(28px,4vw,44px)}
+.page-head h1{font-size:clamp(38px,5.6vw,76px)}
+.layout{display:grid;grid-template-columns:1fr 372px;gap:clamp(28px,4vw,60px);align-items:start;padding-bottom:clamp(70px,9vw,120px)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.bag{position:static;order:-1}}
+@media(max-width:560px){.tile{width:calc(50% - 5px)}.opts{gap:8px}.opt{padding:13px 16px;flex:1 1 44%}.bag{padding:20px}.bag .rows{max-height:none}}
+.builder{display:flex;flex-direction:column;gap:clamp(30px,4vw,48px)}
+.group{display:flex;flex-direction:column;gap:16px}
+.group>header{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.group h2{font-size:clamp(22px,2.2vw,30px)}
+.group .ar{color:var(--brown);font-size:19px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{display:flex;flex-direction:column;gap:3px;padding:14px 20px;border-radius:var(--r-md);background:var(--cream-2);cursor:pointer;border:0;text-align:left;font-family:inherit;transition:background .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.opt b{font-weight:500;font-size:15.5px;color:var(--ink)}
+.opt span{font-size:12.5px;color:var(--muted)}
+.opt:hover{transform:translateY(-3px);box-shadow:var(--sh-sm)}
+.opt[aria-pressed=true]{background:var(--palm-dk);box-shadow:var(--sh-md)}
+.opt[aria-pressed=true] b{color:var(--cream)}
+.opt[aria-pressed=true] span{color:var(--sage-lt)}
+.tile{width:150px;background:var(--cream-2);border-radius:var(--r-lg);padding:0 0 14px;overflow:hidden;cursor:pointer;border:0;font-family:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
+.tile .ph{height:110px;width:100%;overflow:hidden}
+.tile .ph img{width:100%;height:100%;object-fit:cover}
+.tile .t{padding:0 16px;display:flex;flex-direction:column;gap:2px;text-align:left}
+.tile b{font-weight:500;font-size:16px;color:var(--ink)}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.tile[aria-pressed=true]{background:var(--palm-dk);transform:translateY(-4px) scale(1.03);box-shadow:var(--sh-lg)}
+.tile[aria-pressed=true] b{color:var(--cream)}
+.tile[aria-pressed=true] span{color:var(--sage-lt)}
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:42px;height:42px;border-radius:50%;border:0;background:var(--cream-2);color:var(--ink);font-size:19px;cursor:pointer;transition:background .2s var(--ease)}
+.qty button:hover{background:var(--sage-lt)}
+.qty output{font-size:20px;min-width:2.5ch;text-align:center;color:var(--ink)}
+.bag{position:sticky;top:88px;background:var(--forest);color:var(--on-dark);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--sh-lg)}
+.bag h3{color:var(--on-dark);font-size:19px}
+.bag .rows{display:flex;flex-direction:column;gap:12px;max-height:38vh;overflow-y:auto}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding-bottom:12px;border-bottom:1px solid color-mix(in oklab,var(--on-dark) 14%,transparent)}
+.row b{font-weight:400;font-size:15px;color:var(--on-dark)}
+.row .n{font-size:12.5px;color:var(--on-dark-muted);grid-column:1/-1;line-height:1.45}
+.row .p{font-size:14px;color:var(--sage)}
+.row .ctl{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-top:6px}
+.row .ctl button{width:26px;height:26px;border-radius:50%;border:0;background:color-mix(in oklab,var(--on-dark) 12%,transparent);color:var(--on-dark);cursor:pointer;font-size:14px}
+.row .ctl span{font-size:13px;color:var(--on-dark-muted)}
+.bag .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:6px;font-size:15px;color:var(--on-dark-muted)}
+.bag .total b{font-size:26px;font-weight:400;color:var(--on-dark);letter-spacing:-.02em}
+.bag .empty{font-size:14px;color:var(--on-dark-muted);line-height:1.5}
+.slotpick{display:flex;flex-direction:column;gap:8px}
+.slotpick label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.slotpick select{appearance:none;background:color-mix(in oklab,var(--on-dark) 10%,transparent);color:var(--on-dark);border:0;border-radius:var(--r-sm);padding:12px 14px;font-family:inherit;font-size:14.5px}
+.cart-pill{display:inline-flex;align-items:center;gap:8px}
+.cart-pill i{background:var(--brown);color:var(--cream);border-radius:var(--r-pill);font-style:normal;font-size:11px;padding:2px 7px}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.boxcard{background:var(--cream-2);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.boxcard:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.boxcard .ph{height:150px}
+.boxcard .ph img{width:100%;height:100%;object-fit:cover}
+.boxcard .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
+.boxcard p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.boxcard .f{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+@media(max-width:820px){.boxes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav stuck">
+<a class="brand" href="index.html"><img src="assets/tamr-logo-sm.png" alt="Tamr"><b>Tamr</b><span class="ar">تمر</span></a>
+<button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav class="links">
+<a href="menu.html">Menu</a>
+<a href="about.html">Our story</a>
+<a href="order.html" class="on cart-pill">Order <i data-cart-count style="display:none">0</i></a>
+<a href="index.html#visit" class="hide-sm">Visit</a>
+</nav>
+</header>
+
+<div class="page-head">
+<div class="wrap">
+<p class="eyebrow rv in">Order ahead</p>
+<h1 class="rv in d1" style="margin-top:16px">Build your box.</h1>
+<p class="lead rv in d2" style="margin-top:18px;max-width:52ch">Choose the date, the filling and the coating. We fill it the morning you collect it, at the counter in Al Bateen.</p>
+</div>
+</div>
+
+<div class="wrap layout">
+<div class="builder">
+<div class="group">
+<header><h2 class="rv">1. Choose your date</h2><span class="ar rv">التمر</span></header>
+<div class="opts rv d1" id="g-date">
+<button class="tile" aria-pressed="true" data-v="Khalas"><div class="ph"><img loading="lazy" decoding="async" src="assets/khalas-w.jpg" alt="Khalas dates"></div><div class="t"><b>Khalas</b><span>Caramel, honey</span></div></button>
+<button class="tile" aria-pressed="false" data-v="Dabbas"><div class="ph"><img loading="lazy" decoding="async" src="assets/dabbas-w.jpg" alt="Dabbas dates"></div><div class="t"><b>Dabbas</b><span>Firm, nutty</span></div></button>
+<button class="tile" aria-pressed="false" data-v="Sukkary"><div class="ph"><img loading="lazy" decoding="async" src="assets/sukkary-w.jpg" alt="Sukkary dates"></div><div class="t"><b>Sukkary</b><span>Thick, sweetest</span></div></button>
+<button class="tile" aria-pressed="false" data-v="Lulu"><div class="ph"><img loading="lazy" decoding="async" src="assets/lulu-w.jpg" alt="Lulu dates"></div><div class="t"><b>Lulu</b><span>Light amber</span></div></button>
+</div>
+</div>
+
+<div class="group">
+<header><h2 class="rv">2. Choose a filling</h2><span class="ar rv">الحشوة</span></header>
+<div class="opts rv d1" id="g-fill">
+<button class="opt" aria-pressed="true" data-v="Pistachio"><b>Pistachio</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="Walnut"><b>Walnut</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="Candied orange peel"><b>Orange peel</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="Camel-milk halwa" data-add="6"><b>Camel-milk halwa</b><span>+6 AED</span></button>
+<button class="opt" aria-pressed="false" data-v="Sesame paste"><b>Sesame paste</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="No filling"><b>Plain</b><span>Fruit only</span></button>
+</div>
+</div>
+
+<div class="group">
+<header><h2 class="rv">3. Coat it, or don't</h2><span class="ar rv">التغليف</span></header>
+<div class="opts rv d1" id="g-coat">
+<button class="opt" aria-pressed="true" data-v="Dark chocolate"><b>Dark, 70%</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="Milk chocolate"><b>Milk</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="White chocolate"><b>White</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="Coconut"><b>Coconut</b><span>Included</span></button>
+<button class="opt" aria-pressed="false" data-v="No coating"><b>None</b><span>As it is</span></button>
+</div>
+</div>
+
+<div class="group">
+<header><h2 class="rv">4. Box size</h2><span class="ar rv">الحجم</span></header>
+<div class="opts rv d1" id="g-size">
+<button class="opt" aria-pressed="true" data-v="6 dates" data-price="36"><b>Six dates</b><span>36 AED</span></button>
+<button class="opt" aria-pressed="false" data-v="12 dates" data-price="66"><b>Twelve dates</b><span>66 AED</span></button>
+<button class="opt" aria-pressed="false" data-v="24 dates" data-price="124"><b>Twenty-four dates</b><span>124 AED</span></button>
+</div>
+<div class="qty rv d2" style="margin-top:10px">
+<button type="button" id="minus" aria-label="Fewer boxes">−</button>
+<output id="qout">1</output>
+<button type="button" id="plus" aria-label="More boxes">+</button>
+<span class="small muted" style="margin-left:6px">boxes</span>
+</div>
+<button class="btn green rv d3" id="add" style="align-self:flex-start;margin-top:14px">Add to bag — <span id="addp">36 AED</span></button>
+</div>
+
+<hr class="rule">
+
+<div class="group">
+<header><h2 class="rv">Ready-made boxes</h2><span class="ar rv">جاهزة</span></header>
+<div class="boxes rv d1">
+<article class="boxcard"><div class="ph"><img loading="lazy" decoding="async" src="assets/pack-medium-w.jpg" alt="Resealable pack with palm-frond pattern"></div><div class="b"><h3>Drawer box, medium</h3><p>Twelve filled dates in a printed resealable pack.</p><div class="f"><span>95 AED</span><button class="btn sm" data-buy="Drawer box, medium" data-price="95">Add</button></div></div></article>
+<article class="boxcard"><div class="ph"><img loading="lazy" decoding="async" src="assets/pack-large-w.jpg" alt="Large resealable Tamr pouch in green and cream"></div><div class="b"><h3>Resealable pack, large</h3><p>Twenty-four filled dates, ribbon and card.</p><div class="f"><span>180 AED</span><button class="btn sm" data-buy="Resealable pack, large" data-price="180">Add</button></div></div></article>
+<article class="boxcard"><div class="ph"><img loading="lazy" decoding="async" src="assets/majlis-box-w.jpg" alt="Tamr Majlis box with palm pattern and belly band"></div><div class="b"><h3>Majlis box</h3><p>Dates, syrup, 250 g of our roast, two finjans.</p><div class="f"><span>240 AED</span><button class="btn sm" data-buy="Majlis box" data-price="240">Add</button></div></div></article>
+</div>
+</div>
+</div>
+
+<aside class="bag">
+<h3>Your bag</h3>
+<div class="rows" id="rows"><p class="empty">Nothing in the bag yet. Build a box, or add a ready-made tin.</p></div>
+<div class="slotpick"><label for="pickup">Collection</label>
+<select id="pickup">
+<option>Today, 16:00 — Al Bateen</option>
+<option>Today, 18:30 — Al Bateen</option>
+<option>Tomorrow, 09:00 — Al Bateen</option>
+<option>Tomorrow, 17:00 — Al Bateen</option>
+</select></div>
+<div class="total"><span>Total</span><b id="total">0 AED</b></div>
+<button class="btn light" id="checkout" style="justify-content:center">Reserve for collection</button>
+<p class="small" style="color:var(--on-dark-muted);margin:0">Pay at the counter. We hold your box for two hours after the collection time.</p>
+</aside>
+</div>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div class="col">
+<a class="brand" href="index.html" style="color:var(--on-dark)"><img src="assets/tamr-logo-sm.png" alt="Tamr"><b style="color:var(--on-dark)">Tamr</b><span class="ar" style="color:var(--sage)">تمر</span></a>
+<p class="small" style="color:var(--on-dark-muted);max-width:34ch;margin-top:6px">Dates and Arabic coffee, Al Bateen, Abu Dhabi. Savour the moment.</p>
+</div>
+<div class="col"><h4>Shop</h4><a href="menu.html">Menu</a><a href="order.html">Build a box</a><a href="menu.html#gifting">Gifting packages</a></div>
+<div class="col"><h4>Tamr</h4><a href="about.html">Our story</a><a href="index.html#art">Exhibitions</a><a href="about.html">Farms</a></div>
+<div class="col"><h4>Visit</h4><a href="index.html#visit">Al Bateen</a><a href="tel:+97120000000">+971 2 000 0000</a><a href="mailto:hello@tamr.ae">hello@tamr.ae</a></div>
+</div>
+<div class="fine"><span>© 2026 Tamr Limited</span><span class="ar" style="font-size:15px">استمتع باللحظة</span></div>
+</div>
+</footer>
+<script src="tamr.js"></script>
+<script>
+const pick=(id,v)=>document.querySelectorAll(`#${id} [data-v]`).forEach(b=>b.setAttribute('aria-pressed',String(b===v)));
+['g-date','g-fill','g-coat','g-size'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){pick(id,b);price()}}));
+let q=1;const sel=id=>document.querySelector(`#${id} [aria-pressed=true]`);
+function unit(){return +sel('g-size').dataset.price + (+(sel('g-fill').dataset.add||0));}
+function price(){document.getElementById('addp').textContent=`${unit()*q} AED`}
+document.getElementById('minus').onclick=()=>{q=Math.max(1,q-1);qout.textContent=q;price()};
+document.getElementById('plus').onclick=()=>{q=Math.min(20,q+1);qout.textContent=q;price()};
+document.getElementById('add').onclick=()=>{
+  const note=`${sel('g-date').dataset.v} · ${sel('g-fill').dataset.v} · ${sel('g-coat').dataset.v}`;
+  for(let i=0;i<q;i++)tamrCart.add(`Filled box, ${sel('g-size').dataset.v}`,unit(),note);
+};
+document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>tamrCart.add(b.dataset.buy,+b.dataset.price,'Ready-made'));
+function paintBag(){
+  const c=tamrCart.read(),rows=document.getElementById('rows');
+  rows.innerHTML=c.length?c.map((i,n)=>`<div class="row"><b>${i.name}</b><span class="p">${i.price*i.q} AED</span><span class="n">${i.note}</span><span class="ctl"><button data-d="${n}" aria-label="Fewer">−</button><span>${i.q}</span><button data-i="${n}" aria-label="More">+</button></span></div>`).join(''):'<p class="empty">Nothing in the bag yet. Build a box, or add a ready-made tin.</p>';
+  rows.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>tamrCart.setQ(+b.dataset.d,c[+b.dataset.d].q-1));
+  rows.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>tamrCart.setQ(+b.dataset.i,c[+b.dataset.i].q+1));
+  document.getElementById('total').textContent=`${tamrCart.total()} AED`;
+}
+document.addEventListener('cart:change',paintBag);paintBag();
+document.getElementById('checkout').onclick=e=>{
+  if(!tamrCart.read().length)return;
+  const b=e.target;b.textContent='Reserved. See you soon.';b.disabled=true;
+  setTimeout(()=>{b.textContent='Reserve for collection';b.disabled=false},2600);
+};
+price();
+</script>
+</body>
+</html>
