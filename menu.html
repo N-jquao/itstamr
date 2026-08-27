@@ -7,22 +7,40 @@
 <link rel="icon" href="assets/tamr-logo-sm.png">
 <link rel="stylesheet" href="tamr.css">
 <style>
-.page-head{padding:clamp(130px,17vh,190px) 0 clamp(40px,5vw,64px);background:var(--cream)}
+/* page head — warm wash so the top of the page is not flat cream */
+.page-head{position:relative;overflow:hidden;padding:clamp(130px,17vh,190px) 0 clamp(40px,5vw,64px);background:linear-gradient(168deg,color-mix(in oklab,var(--sage-lt) 58%,var(--cream)),var(--cream) 58%)}
+.page-head::before,.page-head::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
+.page-head::before{width:min(52vw,560px);aspect-ratio:1;right:-8%;top:-20%;background:radial-gradient(circle at 35% 35%,color-mix(in oklab,var(--gold) 44%,transparent),transparent 68%)}
+.page-head::after{width:min(38vw,420px);aspect-ratio:1;right:16%;bottom:-34%;background:radial-gradient(circle at 50% 50%,color-mix(in oklab,var(--palm) 36%,transparent),transparent 70%)}
+.page-head .wrap{position:relative;z-index:1}
 .page-head h1{font-size:clamp(40px,6vw,82px)}
-.page-head .ar-h{font-family:Tajawal,sans-serif;direction:rtl;font-size:clamp(22px,2.6vw,34px);color:var(--brown);margin-top:10px;width:max-content}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
-.tabs a{padding:10px 20px;border-radius:var(--r-pill);font-size:14px;color:var(--ink);background:var(--cream-2);transition:background .2s var(--ease),color .2s var(--ease)}
-.tabs a:hover{background:var(--sage-lt);color:var(--ink)}
-.menu-sec{padding-block:clamp(48px,6vw,80px)}
-.menu-sec:nth-of-type(even){background:var(--cream-2)}
+.page-head .ar-h{font-family:Tajawal,sans-serif;direction:rtl;font-size:clamp(22px,2.6vw,34px);color:color-mix(in oklab,var(--gold) 64%,#14170F);margin-top:10px;width:max-content}
+/* category chips, one colour each */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-top:34px}
+.tabs a{--c:var(--brown);display:inline-flex;align-items:center;gap:9px;padding:10px 20px;border-radius:var(--r-pill);font-size:14px;color:color-mix(in oklab,var(--c) 64%,#14170F);background:color-mix(in oklab,var(--c) 13%,var(--cream));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c) 26%,transparent);transition:background .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+.tabs a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.tabs a:hover{background:color-mix(in oklab,var(--c) 24%,var(--cream));color:color-mix(in oklab,var(--c) 64%,#14170F);transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c) 42%,transparent),var(--sh-sm)}
+.tabs a:nth-child(1){--c:var(--gold)}
+.tabs a:nth-child(2){--c:var(--terracotta)}
+.tabs a:nth-child(3){--c:var(--brown)}
+.tabs a:nth-child(4){--c:var(--palm-dk)}
+.tabs a:nth-child(5){--c:var(--forest)}
+/* each menu section carries its own accent, tinting bg, rule, price and tag */
+.menu-sec{--acc:var(--brown);--tint:9%;--acc-ink:color-mix(in oklab,var(--acc) 64%,#14170F);padding-block:clamp(48px,6vw,80px);background:color-mix(in oklab,var(--acc) var(--tint),var(--cream))}
+#dates{--acc:var(--gold);--tint:13%}
+#filled{--acc:var(--terracotta);--tint:10%}
+#coffee{--acc:var(--brown);--tint:8%}
+#sweets{--acc:var(--palm-dk);--tint:10%}
+#gifting{--acc:var(--palm-dk);background:color-mix(in oklab,var(--sage-lt) 58%,var(--cream))}
 .menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(24px,3vw,40px)}
-.menu-head .ar{font-size:22px;color:var(--brown)}
+.menu-head h2::after{content:"";display:block;width:58px;height:4px;border-radius:2px;background:var(--acc);margin-top:18px}
+.menu-head .ar{font-size:22px;color:var(--acc-ink)}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,80px)}
-.item{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:20px 0;border-top:1px solid color-mix(in oklab,var(--ink) 12%,transparent);align-items:baseline}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:20px 0;border-top:1px solid color-mix(in oklab,var(--acc) 32%,transparent);align-items:baseline}
 .item h3{font-size:18px;font-weight:500}
-.item .price{font-size:15px;color:var(--brown);white-space:nowrap}
-.item p{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.5;max-width:46ch}
-.item .tag{grid-column:1/-1;justify-self:start;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--palm-dk);background:var(--sage-lt);padding:4px 10px;border-radius:var(--r-pill)}
+.item .price{font-size:15px;color:var(--acc-ink);white-space:nowrap}
+.item p{grid-column:1/-1;font-size:14px;color:color-mix(in oklab,var(--muted) 72%,#14170F);line-height:1.5;max-width:46ch}
+.item .tag{grid-column:1/-1;justify-self:start;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--acc) 50%,#14170F);background:color-mix(in oklab,var(--acc) 22%,var(--cream));padding:4px 10px;border-radius:var(--r-pill)}
 @media(max-width:860px){.items{grid-template-columns:1fr}}
 @media(max-width:560px){.tabs{gap:6px}.tabs a{padding:9px 15px;font-size:13px}.item{padding:16px 0}}
 .fillbar{background:var(--forest);color:var(--on-dark);padding-block:clamp(56px,7vw,96px)}
