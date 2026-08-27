@@ -39,12 +39,13 @@
 .item{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:20px 0;border-top:1px solid color-mix(in oklab,var(--acc) 32%,transparent);align-items:baseline}
 .item h3{font-size:18px;font-weight:500}
 .item .price{font-size:15px;color:var(--acc-ink);white-space:nowrap}
-.item p{grid-column:1/-1;font-size:14px;color:color-mix(in oklab,var(--muted) 72%,#14170F);line-height:1.5;max-width:46ch}
+.item p{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.5;max-width:46ch}
 .item .tag{grid-column:1/-1;justify-self:start;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--acc) 50%,#14170F);background:color-mix(in oklab,var(--acc) 22%,var(--cream));padding:4px 10px;border-radius:var(--r-pill)}
 @media(max-width:860px){.items{grid-template-columns:1fr}}
 @media(max-width:560px){.tabs{gap:6px}.tabs a{padding:9px 15px;font-size:13px}.item{padding:16px 0}}
 .fillbar{background:var(--forest);color:var(--on-dark);padding-block:clamp(56px,7vw,96px)}
 .fillbar h2{color:var(--on-dark)}
+.fillbar .eyebrow{color:var(--sage)}
 .fillbar .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,44px)}
 .fillbar .grid h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:14px}
 .fillbar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--on-dark-muted)}
@@ -58,7 +59,7 @@
 <nav class="links">
 <a href="menu.html" class="on">Menu</a>
 <a href="about.html">Our story</a>
-<a href="order.html">Order</a>
+<a href="order.html" class="cart-pill">Order <i data-cart-count style="display:none">0</i></a>
 <a href="index.html#visit" class="hide-sm">Visit</a>
 </nav>
 </header>

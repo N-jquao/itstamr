@@ -10,8 +10,6 @@
 .page-head{padding:clamp(126px,16vh,180px) 0 clamp(28px,4vw,44px)}
 .page-head h1{font-size:clamp(38px,5.6vw,76px)}
 .layout{display:grid;grid-template-columns:1fr 372px;gap:clamp(28px,4vw,60px);align-items:start;padding-bottom:clamp(70px,9vw,120px)}
-@media(max-width:1000px){.layout{grid-template-columns:1fr}.bag{position:static;order:-1}}
-@media(max-width:560px){.tile{width:calc(50% - 5px)}.opts{gap:8px}.opt{padding:13px 16px;flex:1 1 44%}.bag{padding:20px}.bag .rows{max-height:none}}
 .builder{display:flex;flex-direction:column;gap:clamp(30px,4vw,48px)}
 .group{display:flex;flex-direction:column;gap:16px}
 .group>header{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
@@ -22,7 +20,7 @@
 .opt b{font-weight:500;font-size:15.5px;color:var(--ink)}
 .opt span{font-size:12.5px;color:var(--muted)}
 .opt:hover{transform:translateY(-3px);box-shadow:var(--sh-sm)}
-.opt[aria-pressed=true]{background:var(--palm-dk);box-shadow:var(--sh-md)}
+.opt[aria-pressed=true]{background:var(--palm-deep);box-shadow:var(--sh-md)}
 .opt[aria-pressed=true] b{color:var(--cream)}
 .opt[aria-pressed=true] span{color:var(--sage-lt)}
 .tile{width:150px;background:var(--cream-2);border-radius:var(--r-lg);padding:0 0 14px;overflow:hidden;cursor:pointer;border:0;font-family:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
@@ -32,7 +30,7 @@
 .tile b{font-weight:500;font-size:16px;color:var(--ink)}
 .tile span{font-size:12.5px;color:var(--muted)}
 .tile:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
-.tile[aria-pressed=true]{background:var(--palm-dk);transform:translateY(-4px) scale(1.03);box-shadow:var(--sh-lg)}
+.tile[aria-pressed=true]{background:var(--palm-deep);transform:translateY(-4px) scale(1.03);box-shadow:var(--sh-lg)}
 .tile[aria-pressed=true] b{color:var(--cream)}
 .tile[aria-pressed=true] span{color:var(--sage-lt)}
 .qty{display:flex;align-items:center;gap:14px}
@@ -47,7 +45,7 @@
 .row .n{font-size:12.5px;color:var(--on-dark-muted);grid-column:1/-1;line-height:1.45}
 .row .p{font-size:14px;color:var(--sage)}
 .row .ctl{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-top:6px}
-.row .ctl button{width:26px;height:26px;border-radius:50%;border:0;background:color-mix(in oklab,var(--on-dark) 12%,transparent);color:var(--on-dark);cursor:pointer;font-size:14px}
+.row .ctl button{width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in oklab,var(--on-dark) 12%,transparent);color:var(--on-dark);cursor:pointer;font-size:15px}
 .row .ctl span{font-size:13px;color:var(--on-dark-muted)}
 .bag .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:6px;font-size:15px;color:var(--on-dark-muted)}
 .bag .total b{font-size:26px;font-weight:400;color:var(--on-dark);letter-spacing:-.02em}
@@ -55,8 +53,6 @@
 .slotpick{display:flex;flex-direction:column;gap:8px}
 .slotpick label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
 .slotpick select{appearance:none;background:color-mix(in oklab,var(--on-dark) 10%,transparent);color:var(--on-dark);border:0;border-radius:var(--r-sm);padding:12px 14px;font-family:inherit;font-size:14.5px}
-.cart-pill{display:inline-flex;align-items:center;gap:8px}
-.cart-pill i{background:var(--brown);color:var(--cream);border-radius:var(--r-pill);font-style:normal;font-size:11px;padding:2px 7px}
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .boxcard{background:var(--cream-2);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .boxcard:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
@@ -66,6 +62,12 @@
 .boxcard p{font-size:13.5px;color:var(--muted);line-height:1.5}
 .boxcard .f{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
 @media(max-width:820px){.boxes{grid-template-columns:1fr}}
+/* responsive: must stay after the base rules above, or these get overridden */
+@media(max-width:1000px){.layout{grid-template-columns:1fr}
+ /* builder leads; the bag follows it instead of pushing it below the fold */
+ .bag{position:static;order:0;top:auto}
+ .bag .rows{max-height:none}}
+@media(max-width:560px){.tile{width:calc(50% - 5px)}.opts{gap:8px}.opt{padding:13px 16px;flex:1 1 44%}.bag{padding:20px}}
 </style>
 </head>
 <body>
